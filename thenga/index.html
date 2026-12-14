@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thenga – English ⇄ Malayalam dictionary for macOS</title>
+<meta name="description" content="Thenga is a free, offline English and Malayalam dictionary for macOS that lives in your menu bar. Select a word in any app and press ⌃⌥D to see its meaning.">
+<meta name="theme-color" content="#DCEFC6">
+<meta property="og:title" content="Thenga – a Malayalam dictionary that lives in your menu bar">
+<meta property="og:description" content="Free, offline English ⇄ Malayalam dictionary for macOS. 59,040 words, 192,309 meanings.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@500;600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#DCEFC6; --ink:#1E3A19; --ink-2:#2E4A28; --ink-3:#3B5634; --muted:#55704C;
+  --green:#3E7D32; --green-dark:#2F5E27; --accent:#6B3E26;
+  --card:#F1F8E8; --chip:#E6F3D6; --white:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Noto Sans Malayalam',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)} a:hover{color:var(--green)}
+.mlg{display:block;height:1.47em;width:auto;fill:currentColor;overflow:visible}
+.ml{font-family:'Baloo Chettan 2','Noto Sans Malayalam',sans-serif}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
+svg{flex:none}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:6px}
+
+/* Header */
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;padding-bottom:20px;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand span{font-size:26px;font-weight:700;line-height:1}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-size:16px;font-weight:500}
+.nav a{text-decoration:none}
+.pill{display:inline-flex;align-items:center;text-decoration:none;background:var(--accent);color:var(--white)!important;padding:8px 20px;border-radius:999px;font-weight:600}
+.pill:hover{filter:brightness(1.12)}
+.menu-btn,.m-only{display:none!important}
+.head-actions{display:flex;align-items:center;gap:8px}
+
+/* Hero */
+.hero-wrap{position:relative;overflow:hidden}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:300px}
+.hero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:24px;padding-bottom:250px}
+.hero-text{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.tag{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--white);font-size:14px;font-weight:500;color:var(--ink-2)}
+.wordmark{font-size:104px;font-weight:800;line-height:1;color:var(--green);margin-bottom:-8px}
+.hero h1{font-size:52px;font-weight:700;line-height:1.05}
+.lead{max-width:34em;font-size:18px;color:var(--ink-2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn-dl{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:8px 30px;border-radius:999px;background:var(--accent);color:var(--white)!important;text-decoration:none;box-shadow:0 10px 24px rgba(107,62,38,.28);transition:transform .15s,box-shadow .15s}
+.btn-dl:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(107,62,38,.34)}
+.btn-dl .t{display:flex;flex-direction:column;line-height:1.2}
+.btn-dl .t b{font-size:17px;font-weight:600}
+.btn-dl .t small{font-size:13px;color:#F3E6DA}
+.btn-gh{display:inline-flex;align-items:center;gap:10px;min-height:60px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);font-weight:600;text-decoration:none;transition:background .15s}
+.btn-gh:hover{background:rgba(255,255,255,.45);color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:8px}
+.stat{display:flex;flex-direction:column;line-height:1.1}
+.stat b{font-size:32px;font-weight:800;color:var(--green)}
+.stat span{font-size:14px;color:var(--ink-3)}
+.hero-art{flex:1 1 520px;min-width:0;position:relative;padding-bottom:72px}
+.big-icon{display:block;width:80%;max-width:420px;height:auto;margin:0 auto;filter:drop-shadow(0 24px 40px rgba(30,58,25,.18));animation:sway 7s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@media (prefers-reduced-motion:reduce){.big-icon{animation:none}html{scroll-behavior:auto}}
+.mock{position:absolute;left:-24px;bottom:0;width:66%;min-width:280px;background:var(--white);border-radius:18px;box-shadow:0 24px 48px rgba(30,58,25,.22),0 2px 6px rgba(30,58,25,.12);overflow:hidden}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#F3F5F0;border-bottom:1px solid #E2E8DA}
+.dot{width:12px;height:12px;border-radius:50%}
+.mock-search{flex:1;display:flex;align-items:center;gap:8px;margin-left:10px;padding:6px 12px;border-radius:8px;background:var(--white);border:1px solid #DDE4D4;font-size:14px;color:var(--ink-2)}
+.mock-body{padding:18px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.mock-word{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.mock-word span{font-size:32px;font-weight:700;line-height:1.1}
+.pos{align-self:flex-start;padding:2px 10px;border-radius:999px;background:#F1F4EC;font-size:13px;font-weight:600;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:4px 14px;border-radius:999px;background:var(--chip);font-size:18px;font-weight:600;line-height:1.5;border:0;color:var(--ink);cursor:pointer;transition:background .15s,transform .15s}
+.chip:hover{background:#D3EABB;transform:scale(1.04)}
+.hint{font-size:13px;color:var(--muted)}
+.wave{position:absolute;left:0;bottom:-1px;display:block;width:100%;height:56px}
+
+/* Features */
+.features{background:var(--white)}
+.features .wrap{padding-top:40px;padding-bottom:88px;display:flex;flex-direction:column;gap:44px}
+.h2{font-size:44px;font-weight:700;line-height:1.1}
+.features .h2{max-width:18em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:24px;background:var(--card);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(30,58,25,.10)}
+.card .ic{width:52px;height:52px;border-radius:16px;background:var(--bg);color:var(--green);display:flex;align-items:center;justify-content:center}
+.card h3{font-size:24px;font-weight:700;line-height:1.2}
+.card p{font-size:16px;color:var(--ink-3)}
+
+/* Menu bar section */
+.menubar{background:var(--green-dark);color:#F1F8E8}
+.menubar .wrap{padding-top:88px;padding-bottom:88px;display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.mb-text{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.mb-text .h2{color:var(--white)}
+.mb-text p{max-width:30em;font-size:18px;color:#D6EBC4}
+.keys-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px;font-size:16px;color:#D6EBC4}
+.keys{display:flex;gap:6px}
+kbd{min-width:40px;height:40px;padding:0 10px;border-radius:10px;background:var(--white);color:var(--ink);display:flex;align-items:center;justify-content:center;font:600 18px Inter,system-ui,sans-serif;box-shadow:0 3px 0 #9CCB74}
+.mb-art{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;align-items:flex-end}
+.mb-strip{width:100%;max-width:560px;height:40px;border-radius:12px 12px 0 0;background:#F4F6F1;color:#1A1A1A;display:flex;align-items:center;justify-content:flex-end;gap:22px;padding:0 20px;font-size:14px;font-weight:500}
+.mb-icon{width:34px;height:28px;border-radius:6px;background:#D8DDD2;display:flex;align-items:center;justify-content:center}
+.mb-desk{width:100%;max-width:560px;background:#E9F3DE;border-radius:0 0 20px 20px;padding:18px 20px 28px;display:flex;justify-content:flex-end}
+.pop{width:340px;max-width:100%;background:var(--white);color:var(--ink);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:16px;display:flex;flex-direction:column;gap:12px}
+.pop-search{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:#F1F4EC;font-size:15px;color:var(--ink-2)}
+.pop-word{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pop-word span:first-child{font-size:26px;font-weight:700;line-height:1.1}
+.pop-word span:last-child{font-size:14px;color:var(--muted)}
+
+/* Download */
+.get{background:var(--accent);color:var(--white);position:relative;overflow:hidden}
+.get-bg{position:absolute;right:-40px;top:50%;transform:translateY(-50%);font-size:300px;font-weight:800;line-height:1;color:rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.get .wrap{position:relative;padding-top:88px;padding-bottom:88px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px}
+.get-main{display:flex;align-items:center;gap:28px;flex:1 1 560px;min-width:0}
+.get-text{display:flex;flex-direction:column;gap:12px;min-width:0}
+.get-text .h2{color:var(--white)}
+.get-text p{font-size:18px;color:#F3E6DA}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badges span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px}
+.btn-light{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:8px 32px;border-radius:999px;background:var(--white);color:#4A2A18!important;text-decoration:none;transition:transform .15s}
+.btn-light:hover{transform:translateY(-2px)}
+.btn-light .t{display:flex;flex-direction:column;line-height:1.2}
+.btn-light .t b{font-size:17px;font-weight:600}
+.btn-light .t small{font-size:13px;color:#7A5A46}
+
+/* Footer */
+.footer{background:var(--ink);color:#CFE3BE}
+.footer .wrap{padding-top:32px;padding-bottom:32px;display:flex;flex-direction:column;gap:18px;font-size:15px}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.foot-brand{display:flex;align-items:baseline;gap:10px}
+.foot-brand .en{font-size:22px;font-weight:700;color:var(--white)}
+.foot-brand .mlw{font-size:20px}
+/* sit the glyphs on the text baseline: 392 of the 1470 viewBox units are below the baseline */
+.foot-brand .mlw .mlg{display:inline-block;vertical-align:-0.392em}
+.foot-nav{display:flex;flex-wrap:wrap;gap:22px}
+.foot-nav a{color:#CFE3BE;text-decoration:none}
+.foot-nav a:hover{color:var(--white)}
+.footer p{font-size:14px;color:#A9C69A}
+.footer p a{color:#CFE3BE}
+
+/* Copied toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--white);padding:10px 18px;border-radius:999px;font-size:15px;transition:opacity .2s,transform .2s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Phone */
+@media (max-width:760px){
+  body{font-size:16px;line-height:1.5}
+  .wrap{padding-left:20px;padding-right:20px}
+  .header{padding-top:14px;padding-bottom:14px;gap:10px}
+  .brand{gap:10px} .brand svg{width:38px;height:38px} .brand span{font-size:23px}
+  .nav{display:none;position:absolute;top:100%;left:20px;right:20px;flex-direction:column;align-items:stretch;gap:0;background:var(--white);border-radius:16px;padding:8px;box-shadow:0 16px 36px rgba(30,58,25,.18)}
+  .nav.open{display:flex}
+  .nav a{padding:12px 14px;border-radius:10px}
+  .nav a:hover{background:var(--card)}
+  .nav .pill{display:none}
+  .m-only{display:inline-flex!important;height:44px;padding:0 16px;font-size:15px}
+  .menu-btn{display:flex!important;width:44px;height:44px;border:0;border-radius:12px;background:var(--white);color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
+  .hills{height:210px}
+  .hero{flex-direction:column;align-items:stretch;gap:16px;padding-top:12px;padding-bottom:190px}
+  .hero-text{flex:none;gap:16px}
+  .tag{font-size:13px;padding:5px 12px;gap:6px}
+  .wordmark{font-size:72px}
+  .hero h1{font-size:36px;line-height:1.08}
+  .lead{font-size:16px}
+  .ctas{flex-direction:column;margin-top:0}
+  .btn-dl{justify-content:center;min-height:58px;padding:6px 20px}
+  .btn-dl .t{align-items:center}
+  .btn-dl .t b{font-size:16px} .btn-dl .t small{font-size:12px}
+  .btn-gh{justify-content:center;min-height:52px}
+  .stats{justify-content:space-between;gap:12px;margin-top:4px}
+  .stat b{font-size:26px} .stat span{font-size:13px}
+  .hero-art{flex:none;margin-top:8px;padding-bottom:150px}
+  .big-icon{max-width:260px}
+  .mock{left:12px;right:12px;width:auto;min-width:0;border-radius:16px}
+  .mock-bar{padding:10px 12px;gap:6px} .dot{width:10px;height:10px}
+  .mock-search{font-size:13px;margin-left:8px;padding:5px 10px}
+  .mock-body{padding:14px 16px 16px;gap:8px}
+  .mock-word span{font-size:26px}
+  .chip{font-size:17px;padding:3px 12px}
+  .hint{font-size:12px}
+  .wave{height:36px}
+  .features .wrap{padding-top:20px;padding-bottom:48px;gap:22px}
+  .h2{font-size:31px;line-height:1.12}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .card{padding:22px;border-radius:20px;gap:10px}
+  .card .ic{width:46px;height:46px;border-radius:14px}
+  .card h3{font-size:21px} .card p{font-size:15px}
+  .menubar .wrap{padding-top:48px;padding-bottom:48px;gap:20px;flex-direction:column;align-items:stretch}
+  .mb-text{flex:none} .mb-text p{font-size:16px}
+  .keys-row{font-size:15px}
+  kbd{min-width:36px;height:36px;padding:0 8px;border-radius:9px;font-size:16px}
+  .mb-art{flex:none;align-items:stretch}
+  .mb-strip{height:34px;border-radius:10px 10px 0 0;gap:14px;padding:0 12px;font-size:13px}
+  .mb-strip .wifi{display:none}
+  .mb-desk{border-radius:0 0 16px 16px;padding:14px 14px 20px}
+  .pop{width:auto;border-radius:14px;padding:14px;gap:10px}
+  .pop-word span:first-child{font-size:23px}
+  .get-bg{top:auto;bottom:-30px;right:-30px;transform:none;font-size:150px;color:rgba(255,255,255,.08)}
+  .get .wrap{padding-top:48px;padding-bottom:48px;flex-direction:column;align-items:flex-start;gap:18px}
+  .get-main{flex:none;flex-direction:column;align-items:flex-start;gap:18px}
+  .get-main > svg{width:88px;height:88px}
+  .get-text p{font-size:16px}
+  .badges span{font-size:13px}
+  .btn-light{align-self:stretch;justify-content:center;min-height:60px;padding:7px 20px}
+  .btn-light .t{align-items:center}
+  .footer .wrap{padding-top:28px;padding-bottom:28px;gap:14px;font-size:14px}
+  .foot-row{flex-direction:column;align-items:flex-start;gap:14px}
+  .footer p{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Thenga app icon, drawn from the original artwork -->
+    <g id="icon">
+      <svg x="172" y="172" width="680" height="680" viewBox="200 120 760 760">
+        <path d="M440,860 C460,700 515,520 560,390 L602,402 C568,530 530,700 530,860 Z" fill="#8A5A3B"/>
+        <path d="M200,880 Q580,700 960,880 Z" fill="#9CCB74"/>
+        <path d="M580,390 C500,276 380,236 270,256 C388,290 490,334 580,402 Z" fill="#5FA046"/>
+        <path d="M582,392 C560,290 598,206 660,164 C632,248 612,322 594,400 Z" fill="#3E7D32"/>
+        <path d="M586,392 C672,288 784,266 868,310 C764,318 672,350 592,402 Z" fill="#5FA046"/>
+        <path d="M588,396 C704,380 806,442 846,548 C764,474 672,432 590,408 Z" fill="#3E7D32"/>
+        <circle cx="562" cy="424" r="28" fill="#7B4A2B"/>
+        <circle cx="604" cy="430" r="28" fill="#6B3E26"/>
+        <circle cx="582" cy="460" r="28" fill="#7B4A2B"/>
+      </svg>
+    </g>
+    <!-- Malayalam words drawn as letter shapes (from the design) so the ligatures look the same in every browser -->
+    <path id="ml-thenga-xb" d="M360 14Q263 14 190 -23Q116 -60 76 -127Q35 -194 35 -284Q35 -375 76 -442Q116 -508 190 -545Q263 -582 360 -582Q449 -582 506 -544Q563 -505 563 -434Q563 -389 539 -359Q515 -329 478 -314Q442 -300 402 -300Q341 -300 300 -331Q260 -362 260 -415Q260 -426 262 -436Q263 -445 266 -455L263 -457Q232 -432 211 -390Q190 -347 190 -284Q190 -221 211 -179Q232 -137 263 -111L264 -119Q262 -128 261 -136Q260 -145 260 -153Q260 -206 300 -237Q341 -268 402 -268Q442 -268 478 -254Q515 -239 539 -210Q563 -180 563 -134Q563 -63 506 -24Q449 14 360 14ZM398 -92Q412 -92 422 -102Q432 -111 432 -127Q432 -143 422 -152Q412 -161 398 -161Q384 -161 374 -152Q365 -143 365 -127Q365 -111 374 -102Q384 -92 398 -92ZM398 -407Q412 -407 422 -416Q432 -425 432 -441Q432 -457 422 -466Q412 -476 398 -476Q384 -476 374 -466Q365 -457 365 -441Q365 -425 374 -416Q384 -407 398 -407ZM948 -579Q1003 -579 1052 -562Q1100 -546 1146 -514Q1150 -511 1160 -502Q1171 -492 1182 -482Q1192 -472 1196 -469Q1249 -429 1279 -365Q1309 -301 1309 -219Q1309 -112 1256 -50Q1204 12 1099 12Q994 12 942 -50Q889 -112 889 -220Q889 -301 919 -365Q949 -429 1002 -469Q1005 -472 1016 -482Q1027 -492 1038 -502Q1049 -512 1052 -514Q1098 -546 1146 -562Q1195 -579 1250 -579Q1348 -579 1418 -538Q1489 -496 1527 -421Q1565 -346 1565 -246Q1565 -183 1550 -127Q1534 -71 1504 -36Q1486 -15 1464 -3Q1441 9 1414 9Q1384 9 1360 -10Q1337 -28 1329 -54Q1351 -78 1366 -106Q1380 -135 1388 -170Q1396 -204 1396 -245Q1396 -309 1376 -356Q1357 -403 1320 -429Q1283 -455 1228 -455Q1212 -455 1194 -454Q1176 -452 1162 -447Q1160 -446 1148 -438Q1135 -431 1122 -424Q1109 -416 1107 -414Q1076 -376 1062 -328Q1048 -279 1048 -218Q1048 -169 1061 -142Q1074 -114 1099 -114Q1125 -114 1138 -142Q1150 -169 1150 -218Q1150 -279 1136 -328Q1122 -376 1091 -414Q1090 -415 1076 -423Q1063 -431 1050 -438Q1038 -446 1036 -447Q1023 -452 1005 -454Q987 -455 970 -455Q916 -455 878 -429Q841 -403 822 -356Q802 -309 802 -245Q802 -204 810 -170Q818 -135 833 -106Q848 -78 869 -54Q862 -28 838 -10Q814 9 784 9Q757 9 734 -3Q712 -15 694 -36Q664 -71 648 -127Q633 -183 633 -247Q633 -347 671 -422Q709 -496 780 -538Q850 -579 948 -579ZM1830 12Q1777 12 1732 -14Q1688 -39 1662 -93Q1635 -147 1635 -233Q1635 -317 1666 -382Q1697 -447 1752 -490Q1806 -534 1877 -556Q1948 -579 2027 -579Q2091 -579 2146 -566Q2200 -554 2254 -522L2326 -467Q2363 -449 2393 -411Q2423 -373 2441 -323Q2459 -273 2459 -217Q2459 -98 2402 -43Q2344 12 2253 12Q2194 12 2148 -12Q2101 -36 2075 -86Q2049 -137 2049 -216Q2049 -261 2060 -302Q2070 -343 2088 -378Q2107 -414 2131 -442Q2136 -452 2152 -466Q2167 -480 2183 -494Q2199 -507 2205 -514Q2251 -546 2294 -562Q2338 -579 2389 -579Q2463 -579 2520 -546Q2578 -512 2611 -452Q2644 -393 2644 -313L2575 -316Q2575 -399 2610 -458Q2644 -517 2706 -548Q2769 -579 2851 -579Q2920 -579 2976 -557Q3031 -535 3064 -496Q3096 -457 3096 -405Q3096 -358 3068 -329Q3041 -300 3009 -293Q3059 -278 3086 -242Q3113 -206 3113 -153Q3113 -109 3090 -72Q3066 -34 3018 -12Q2970 11 2898 11Q2834 11 2800 -8Q2766 -27 2766 -70Q2766 -87 2771 -102Q2776 -118 2786 -132Q2806 -127 2828 -125Q2849 -123 2866 -123Q2907 -123 2924 -138Q2942 -152 2942 -174Q2942 -197 2928 -208Q2915 -218 2890 -218L2796 -218Q2789 -229 2784 -246Q2779 -262 2779 -284Q2779 -307 2784 -324Q2789 -340 2796 -350L2872 -350Q2896 -350 2912 -358Q2927 -366 2927 -390Q2927 -414 2900 -429Q2873 -444 2829 -444Q2768 -444 2732 -408Q2696 -372 2696 -309L2696 -1Q2686 1 2662 4Q2639 8 2618 8Q2575 8 2552 -8Q2529 -23 2529 -72L2529 -290Q2529 -343 2508 -379Q2487 -415 2453 -434Q2419 -453 2380 -453Q2364 -453 2346 -450Q2327 -447 2313 -442L2275 -411Q2244 -372 2226 -325Q2208 -278 2208 -220Q2208 -169 2220 -142Q2231 -114 2255 -114Q2278 -114 2289 -141Q2300 -168 2300 -220Q2300 -251 2292 -284Q2285 -316 2270 -344Q2255 -373 2231 -390L2134 -430Q2114 -437 2091 -440Q2068 -443 2037 -443Q1980 -443 1933 -428Q1886 -412 1853 -386Q1820 -359 1802 -326Q1784 -293 1784 -259Q1784 -249 1786 -240Q1787 -232 1790 -221Q1778 -234 1775 -252Q1772 -269 1770 -288Q1790 -305 1813 -312Q1836 -318 1857 -318Q1899 -318 1934 -298Q1969 -279 1990 -244Q2012 -209 2012 -160Q2012 -117 1993 -78Q1974 -38 1934 -13Q1893 12 1830 12ZM1826 -110Q1847 -110 1860 -124Q1874 -139 1874 -161Q1874 -184 1860 -198Q1847 -211 1826 -211Q1807 -211 1793 -198Q1779 -184 1779 -161Q1779 -139 1793 -124Q1807 -110 1826 -110Z"/>
+    <path id="ml-thenga" d="M357 11Q265 11 194 -26Q124 -62 85 -128Q46 -193 46 -282Q46 -371 85 -436Q124 -502 194 -538Q265 -575 356 -575Q444 -575 494 -538Q545 -501 545 -435Q545 -395 524 -366Q504 -338 470 -323Q437 -308 397 -308Q340 -308 302 -338Q263 -369 263 -423Q263 -443 270 -458Q276 -474 285 -484L283 -487Q224 -462 192 -408Q159 -355 159 -282Q159 -210 192 -156Q224 -102 283 -77L284 -83Q276 -92 269 -107Q262 -122 262 -141Q262 -194 301 -225Q340 -256 397 -256Q437 -256 470 -241Q504 -226 524 -198Q545 -170 545 -129Q545 -63 494 -26Q444 11 357 11ZM395 -72Q417 -72 432 -86Q446 -101 446 -124Q446 -148 432 -162Q417 -175 395 -175Q374 -175 360 -162Q346 -148 346 -124Q346 -101 360 -86Q374 -72 395 -72ZM395 -389Q417 -389 432 -402Q446 -416 446 -440Q446 -463 432 -478Q417 -492 395 -492Q374 -492 360 -478Q346 -463 346 -440Q346 -416 360 -402Q374 -389 395 -389ZM932 -571Q984 -571 1028 -556Q1072 -541 1109 -515Q1115 -512 1122 -506Q1130 -499 1137 -492Q1144 -486 1146 -485Q1203 -443 1237 -374Q1271 -306 1271 -218Q1271 -111 1222 -50Q1172 10 1078 10Q985 10 936 -50Q886 -111 886 -219Q886 -306 920 -374Q954 -443 1011 -485Q1013 -486 1020 -492Q1028 -499 1036 -506Q1045 -513 1048 -515Q1085 -541 1129 -556Q1173 -571 1225 -571Q1314 -571 1380 -532Q1447 -494 1484 -422Q1520 -351 1520 -252Q1520 -187 1502 -129Q1484 -71 1454 -36Q1437 -17 1418 -6Q1399 6 1377 6Q1355 6 1338 -8Q1321 -22 1316 -43Q1338 -63 1357 -92Q1376 -122 1388 -162Q1399 -201 1399 -251Q1399 -322 1376 -374Q1354 -425 1312 -452Q1270 -480 1211 -480Q1189 -480 1164 -476Q1140 -473 1122 -463Q1121 -462 1113 -457Q1105 -452 1097 -447Q1089 -442 1088 -441Q1051 -408 1026 -352Q1002 -296 1002 -218Q1002 -157 1022 -120Q1042 -84 1078 -84Q1116 -84 1136 -120Q1155 -157 1155 -218Q1155 -296 1130 -352Q1106 -408 1069 -441Q1068 -442 1060 -447Q1052 -452 1044 -457Q1036 -462 1035 -463Q1018 -473 994 -476Q969 -480 946 -480Q888 -480 846 -452Q803 -425 780 -374Q758 -322 758 -251Q758 -201 770 -162Q781 -122 800 -92Q820 -63 841 -43Q836 -22 819 -8Q802 6 780 6Q757 6 738 -6Q720 -17 703 -36Q673 -71 655 -129Q637 -187 637 -252Q637 -352 674 -423Q710 -494 776 -532Q843 -571 932 -571ZM1798 10Q1741 10 1699 -18Q1657 -47 1634 -102Q1612 -156 1612 -232Q1612 -312 1640 -375Q1669 -438 1720 -482Q1772 -525 1840 -548Q1909 -571 1988 -571Q2059 -571 2111 -555Q2163 -539 2205 -512L2254 -477Q2294 -453 2324 -412Q2355 -372 2373 -322Q2391 -271 2391 -214Q2391 -97 2338 -44Q2285 10 2202 10Q2148 10 2106 -14Q2064 -37 2040 -86Q2017 -136 2017 -213Q2017 -263 2029 -310Q2041 -356 2064 -396Q2087 -436 2117 -464Q2120 -469 2130 -477Q2139 -485 2148 -493Q2158 -501 2161 -504Q2198 -535 2242 -553Q2286 -571 2337 -571Q2407 -571 2460 -541Q2513 -511 2544 -456Q2574 -400 2574 -322L2521 -326Q2521 -405 2554 -460Q2586 -515 2644 -544Q2702 -572 2776 -572Q2848 -572 2900 -550Q2952 -528 2980 -489Q3009 -450 3009 -398Q3009 -353 2985 -324Q2961 -295 2929 -286Q2971 -271 2998 -238Q3024 -204 3024 -151Q3024 -104 3002 -68Q2979 -31 2935 -10Q2891 10 2826 10Q2773 10 2738 -6Q2704 -22 2704 -56Q2704 -70 2710 -82Q2715 -94 2724 -103Q2744 -96 2766 -92Q2787 -87 2810 -87Q2857 -87 2880 -108Q2903 -129 2903 -163Q2903 -196 2882 -214Q2860 -233 2820 -233L2734 -233Q2729 -241 2725 -253Q2721 -265 2721 -281Q2721 -298 2725 -310Q2729 -321 2734 -328L2813 -328Q2849 -328 2868 -343Q2888 -358 2888 -390Q2888 -426 2857 -450Q2826 -474 2765 -474Q2694 -474 2651 -433Q2608 -392 2608 -317L2608 -3Q2602 -1 2586 2Q2569 5 2553 5Q2521 5 2506 -8Q2490 -20 2490 -55L2490 -310Q2490 -364 2469 -402Q2448 -440 2412 -460Q2377 -480 2333 -480Q2306 -480 2282 -472Q2257 -464 2241 -451L2218 -436Q2181 -401 2156 -345Q2132 -289 2132 -215Q2132 -150 2151 -117Q2170 -84 2203 -84Q2236 -84 2256 -116Q2275 -149 2275 -215Q2275 -260 2264 -298Q2253 -337 2233 -368Q2213 -400 2185 -420L2125 -445Q2101 -458 2067 -465Q2033 -472 1993 -472Q1930 -472 1880 -453Q1829 -434 1793 -402Q1757 -370 1738 -330Q1718 -289 1718 -247Q1718 -239 1719 -229Q1720 -219 1722 -210Q1715 -214 1712 -222Q1709 -230 1707 -240Q1722 -270 1752 -287Q1782 -304 1815 -304Q1860 -304 1894 -284Q1928 -265 1948 -231Q1967 -197 1967 -151Q1967 -107 1948 -70Q1928 -34 1890 -12Q1852 10 1798 10ZM1796 -80Q1825 -80 1844 -100Q1863 -120 1863 -151Q1863 -182 1844 -202Q1825 -221 1796 -221Q1767 -221 1748 -202Q1729 -182 1729 -151Q1729 -120 1748 -100Q1767 -80 1796 -80Z"/>
+    <path id="ml-nalikeram" d="M405 -360Q405 -411 378 -442Q350 -473 303 -473Q245 -473 206 -423Q168 -373 168 -282Q168 -205 201 -147Q234 -89 292 -52Q289 -29 272 -12Q256 6 228 6Q203 6 182 -4Q162 -15 142 -34Q101 -74 74 -138Q46 -203 46 -282Q46 -375 78 -440Q110 -504 166 -538Q223 -572 295 -572Q347 -572 391 -551Q435 -530 463 -488Q491 -447 491 -386L439 -386Q439 -447 466 -488Q494 -530 539 -551Q584 -572 634 -572Q707 -572 763 -538Q819 -504 851 -440Q883 -375 883 -282Q883 -203 856 -138Q829 -74 787 -34Q768 -15 747 -4Q726 6 701 6Q674 6 658 -12Q641 -29 638 -52Q695 -89 728 -147Q762 -205 762 -282Q762 -373 724 -423Q686 -473 626 -473Q579 -473 552 -442Q524 -411 524 -360L524 -3Q517 -1 500 2Q484 5 469 5Q437 5 421 -8Q405 -20 405 -55L405 -360ZM1074 -90Q1139 -90 1172 -140Q1206 -191 1206 -281Q1206 -372 1172 -422Q1139 -473 1073 -473Q1043 -473 1020 -461Q998 -449 982 -436Q968 -443 958 -456Q948 -470 948 -487Q948 -514 969 -534Q986 -551 1018 -562Q1050 -572 1091 -572Q1162 -572 1216 -538Q1269 -504 1298 -439Q1328 -374 1328 -281Q1328 -188 1299 -124Q1270 -59 1217 -25Q1164 9 1091 9Q1053 9 1023 0Q993 -9 974 -23Q947 -44 947 -75Q947 -92 956 -107Q966 -122 980 -128Q996 -114 1020 -102Q1044 -90 1074 -90ZM1582 0Q1559 0 1548 11Q1536 22 1536 39Q1536 57 1548 68Q1559 79 1582 79L1971 79Q1996 79 2010 90Q2024 102 2024 128Q2024 141 2020 152Q2016 163 2011 170Q2011 170 1988 170Q1964 170 1925 170Q1886 170 1840 170Q1794 170 1748 170Q1701 170 1662 170Q1622 170 1598 170Q1574 170 1573 170Q1503 170 1462 136Q1420 103 1420 39Q1420 -21 1462 -54Q1503 -88 1573 -88L1831 -88Q1875 -88 1897 -108Q1919 -127 1919 -161Q1919 -193 1898 -212Q1878 -231 1839 -231L1812 -231Q1806 -239 1802 -252Q1798 -264 1798 -279Q1798 -294 1802 -306Q1806 -318 1812 -325L1832 -325Q1867 -325 1886 -340Q1905 -355 1905 -387Q1905 -433 1862 -458Q1820 -483 1742 -483Q1686 -483 1644 -469Q1602 -455 1574 -434Q1545 -412 1530 -388L1533 -384Q1546 -396 1567 -405Q1588 -414 1615 -414Q1652 -414 1682 -398Q1712 -381 1730 -352Q1747 -323 1747 -283Q1747 -239 1726 -206Q1705 -174 1668 -156Q1632 -138 1584 -138Q1511 -138 1464 -184Q1418 -230 1418 -317Q1418 -394 1458 -452Q1499 -509 1572 -542Q1646 -574 1746 -574Q1833 -574 1895 -550Q1957 -527 1990 -486Q2024 -445 2024 -391Q2024 -348 1998 -320Q1973 -292 1943 -283Q1986 -269 2012 -234Q2037 -200 2037 -155Q2037 -87 1990 -44Q1943 0 1852 0L1582 0ZM1524 -283Q1524 -255 1540 -238Q1557 -222 1583 -222Q1610 -222 1626 -238Q1643 -255 1643 -283Q1643 -309 1626 -326Q1610 -343 1583 -343Q1557 -343 1540 -326Q1524 -309 1524 -283ZM2159 -630Q2159 -670 2139 -694Q2119 -718 2079 -718Q2040 -718 2020 -696Q2000 -674 2000 -641L2000 -613Q1991 -609 1980 -606Q1970 -602 1957 -602Q1925 -602 1908 -620Q1892 -637 1892 -668Q1892 -704 1907 -732Q1922 -759 1948 -778Q1975 -796 2009 -806Q2043 -815 2079 -815Q2137 -815 2182 -794Q2226 -773 2252 -733Q2277 -693 2277 -633L2277 -4Q2270 -1 2255 2Q2240 5 2225 5Q2192 5 2176 -8Q2159 -20 2159 -57L2159 -630ZM2706 11Q2614 11 2544 -26Q2473 -62 2434 -128Q2395 -193 2395 -282Q2395 -371 2434 -436Q2473 -502 2544 -538Q2614 -575 2705 -575Q2793 -575 2844 -538Q2894 -501 2894 -435Q2894 -395 2874 -366Q2853 -338 2820 -323Q2786 -308 2746 -308Q2689 -308 2650 -338Q2612 -369 2612 -423Q2612 -443 2618 -458Q2625 -474 2634 -484L2632 -487Q2573 -462 2540 -408Q2508 -355 2508 -282Q2508 -210 2540 -156Q2573 -102 2632 -77L2633 -83Q2625 -92 2618 -107Q2611 -122 2611 -141Q2611 -194 2650 -225Q2689 -256 2746 -256Q2786 -256 2820 -241Q2853 -226 2874 -198Q2894 -170 2894 -129Q2894 -63 2844 -26Q2793 11 2706 11ZM2744 -72Q2766 -72 2780 -86Q2795 -101 2795 -124Q2795 -148 2780 -162Q2766 -175 2744 -175Q2723 -175 2709 -162Q2695 -148 2695 -124Q2695 -101 2709 -86Q2723 -72 2744 -72ZM2744 -389Q2766 -389 2780 -402Q2795 -416 2795 -440Q2795 -463 2780 -478Q2766 -492 2744 -492Q2723 -492 2709 -478Q2695 -463 2695 -440Q2695 -416 2709 -402Q2723 -389 2744 -389ZM3433 8Q3384 8 3344 -10Q3305 -28 3277 -64Q3275 -67 3272 -70Q3269 -73 3267 -76Q3245 -109 3232 -152Q3220 -195 3220 -253L3220 -345Q3220 -419 3248 -470Q3277 -521 3326 -548Q3374 -575 3433 -575Q3492 -575 3540 -548Q3589 -521 3618 -470Q3646 -419 3646 -345L3646 -253Q3646 -167 3618 -109Q3591 -51 3543 -22Q3495 8 3433 8ZM3157 8Q3123 8 3090 -2Q3058 -13 3032 -35Q3005 -57 2990 -90Q2974 -124 2974 -170Q2974 -256 3030 -303Q3086 -350 3172 -350L3251 -350L3251 -261L3179 -261Q3137 -261 3112 -238Q3086 -215 3086 -172Q3086 -128 3110 -105Q3134 -82 3171 -82Q3202 -82 3226 -96Q3249 -111 3260 -130Q3260 -130 3268 -120Q3276 -110 3286 -98Q3296 -85 3304 -75Q3313 -65 3313 -65Q3293 -36 3254 -14Q3216 8 3157 8ZM3433 -87Q3479 -87 3507 -126Q3535 -164 3535 -252L3535 -345Q3535 -414 3506 -447Q3476 -480 3433 -480Q3389 -480 3360 -447Q3330 -414 3330 -345L3330 -252Q3330 -164 3358 -126Q3386 -87 3433 -87ZM3313 -261L3313 -349L3551 -349L3551 -261L3313 -261ZM3732 7Q3666 7 3666 -49Q3666 -57 3668 -65Q3669 -73 3672 -80Q3723 -80 3748 -104Q3772 -127 3772 -171Q3772 -214 3746 -238Q3721 -262 3679 -262L3627 -262L3627 -350L3686 -350Q3773 -350 3829 -304Q3885 -257 3885 -168Q3885 -114 3864 -75Q3843 -36 3808 -14Q3774 7 3732 7ZM4285 -574Q4380 -574 4451 -532Q4522 -489 4562 -414Q4601 -339 4601 -241Q4601 -154 4574 -98Q4548 -43 4504 -16Q4459 10 4403 10Q4349 10 4308 -11Q4266 -32 4242 -73Q4219 -114 4219 -172Q4219 -250 4252 -303Q4286 -356 4340 -385Q4393 -414 4454 -419L4496 -339Q4414 -333 4374 -286Q4333 -239 4333 -173Q4333 -131 4352 -108Q4371 -84 4404 -84Q4442 -84 4464 -122Q4486 -160 4486 -241Q4486 -274 4481 -302Q4476 -331 4469 -347L4444 -408Q4416 -440 4378 -458Q4339 -475 4288 -475Q4232 -475 4187 -450Q4142 -425 4116 -375Q4089 -325 4089 -252Q4089 -201 4100 -162Q4112 -122 4132 -92Q4151 -63 4172 -43Q4166 -22 4150 -8Q4133 6 4111 6Q4094 6 4079 -2Q4064 -9 4049 -23Q4012 -55 3990 -117Q3968 -179 3968 -252Q3968 -353 4008 -424Q4047 -496 4118 -535Q4190 -574 4285 -574ZM5111 -202Q5111 -137 5084 -90Q5058 -42 5010 -16Q4962 10 4900 10Q4837 10 4790 -16Q4742 -42 4714 -90Q4687 -138 4687 -203Q4687 -267 4714 -314Q4742 -362 4790 -388Q4837 -414 4900 -414Q4962 -414 5010 -388Q5058 -362 5084 -314Q5111 -267 5111 -202ZM4802 -202Q4802 -148 4830 -116Q4857 -84 4900 -84Q4943 -84 4970 -116Q4996 -148 4996 -202Q4996 -257 4970 -288Q4943 -319 4900 -319Q4857 -319 4830 -288Q4802 -257 4802 -202Z"/>
+    <path id="ml-karikku" d="M495 8Q446 8 406 -10Q367 -28 339 -64Q337 -67 334 -70Q331 -73 329 -76Q307 -109 294 -152Q282 -195 282 -253L282 -345Q282 -419 310 -470Q339 -521 388 -548Q436 -575 495 -575Q554 -575 602 -548Q651 -521 680 -470Q708 -419 708 -345L708 -253Q708 -167 680 -109Q653 -51 605 -22Q557 8 495 8ZM219 8Q185 8 152 -2Q120 -13 94 -35Q67 -57 52 -90Q36 -124 36 -170Q36 -256 92 -303Q148 -350 234 -350L313 -350L313 -261L241 -261Q199 -261 174 -238Q148 -215 148 -172Q148 -128 172 -105Q196 -82 233 -82Q264 -82 288 -96Q311 -111 322 -130Q322 -130 330 -120Q338 -110 348 -98Q358 -85 366 -75Q375 -65 375 -65Q355 -36 316 -14Q278 8 219 8ZM495 -87Q541 -87 569 -126Q597 -164 597 -252L597 -345Q597 -414 568 -447Q538 -480 495 -480Q451 -480 422 -447Q392 -414 392 -345L392 -252Q392 -164 420 -126Q448 -87 495 -87ZM375 -261L375 -349L613 -349L613 -261L375 -261ZM794 7Q728 7 728 -49Q728 -57 730 -65Q731 -73 734 -80Q785 -80 810 -104Q834 -127 834 -171Q834 -214 808 -238Q783 -262 741 -262L689 -262L689 -350L748 -350Q835 -350 891 -304Q947 -257 947 -168Q947 -114 926 -75Q905 -36 870 -14Q836 7 794 7ZM1347 -574Q1442 -574 1513 -532Q1584 -489 1624 -414Q1663 -339 1663 -241Q1663 -154 1636 -98Q1610 -43 1566 -16Q1521 10 1465 10Q1411 10 1370 -11Q1328 -32 1304 -73Q1281 -114 1281 -172Q1281 -250 1314 -303Q1348 -356 1402 -385Q1455 -414 1516 -419L1558 -339Q1476 -333 1436 -286Q1395 -239 1395 -173Q1395 -131 1414 -108Q1433 -84 1466 -84Q1504 -84 1526 -122Q1548 -160 1548 -241Q1548 -274 1543 -302Q1538 -331 1531 -347L1506 -408Q1478 -440 1440 -458Q1401 -475 1350 -475Q1294 -475 1249 -450Q1204 -425 1178 -375Q1151 -325 1151 -252Q1151 -201 1162 -162Q1174 -122 1194 -92Q1213 -63 1234 -43Q1228 -22 1212 -8Q1195 6 1173 6Q1156 6 1141 -2Q1126 -9 1111 -23Q1074 -55 1052 -117Q1030 -179 1030 -252Q1030 -353 1070 -424Q1109 -496 1180 -535Q1252 -574 1347 -574ZM1785 -630Q1785 -670 1765 -694Q1745 -718 1705 -718Q1666 -718 1646 -696Q1626 -674 1626 -641L1626 -613Q1617 -609 1606 -606Q1596 -602 1583 -602Q1551 -602 1534 -620Q1518 -637 1518 -668Q1518 -704 1533 -732Q1548 -759 1574 -778Q1601 -796 1635 -806Q1669 -815 1705 -815Q1763 -815 1808 -794Q1852 -773 1878 -733Q1903 -693 1903 -633L1903 -4Q1896 -1 1881 2Q1866 5 1851 5Q1818 5 1802 -8Q1785 -20 1785 -57L1785 -630ZM3031 6Q3008 6 2992 -8Q2975 -22 2970 -43Q2992 -63 3010 -92Q3029 -121 3041 -160Q3053 -200 3053 -250Q3053 -324 3028 -374Q3002 -423 2958 -448Q2915 -474 2860 -474Q2807 -474 2768 -454Q2729 -433 2706 -400Q2682 -366 2676 -323L2637 -316L2601 -317Q2602 -383 2624 -431Q2645 -479 2682 -510Q2718 -542 2765 -557Q2812 -572 2864 -572Q2956 -572 3026 -534Q3095 -496 3134 -424Q3174 -353 3174 -251Q3174 -183 3154 -124Q3135 -66 3103 -31Q3088 -14 3070 -4Q3052 6 3031 6ZM2194 8Q2160 8 2128 -2Q2095 -13 2068 -35Q2042 -57 2026 -90Q2011 -124 2011 -170Q2011 -256 2067 -303Q2123 -350 2209 -350L2288 -350L2288 -261L2216 -261Q2174 -261 2148 -238Q2123 -215 2123 -172Q2123 -128 2147 -105Q2171 -82 2208 -82Q2239 -82 2262 -96Q2286 -111 2297 -130Q2297 -130 2305 -120Q2313 -110 2323 -98Q2333 -85 2342 -75Q2350 -65 2350 -65Q2330 -36 2292 -14Q2253 8 2194 8ZM2470 8Q2421 8 2382 -10Q2342 -28 2314 -63Q2312 -66 2309 -70Q2306 -73 2304 -76Q2282 -109 2270 -152Q2257 -195 2257 -253L2257 -345Q2257 -419 2285 -470Q2313 -521 2360 -548Q2407 -575 2465 -575Q2539 -575 2590 -536Q2640 -498 2660 -426Q2662 -419 2664 -410Q2667 -402 2668 -393Q2670 -386 2673 -374Q2676 -363 2680 -352Q2683 -340 2683 -331L2683 -253Q2683 -195 2670 -152Q2658 -109 2636 -76Q2635 -73 2632 -70Q2628 -66 2626 -63Q2598 -28 2558 -10Q2519 8 2470 8ZM2470 -87Q2516 -87 2544 -126Q2572 -164 2572 -252L2572 -345Q2572 -414 2542 -447Q2513 -480 2470 -480Q2426 -480 2396 -447Q2367 -414 2367 -345L2367 -252Q2367 -164 2395 -126Q2423 -87 2470 -87ZM2350 -261L2350 -349L2589 -349L2589 -261L2350 -261ZM2745 8Q2687 8 2648 -14Q2610 -36 2590 -65Q2590 -65 2598 -75Q2606 -85 2616 -98Q2627 -110 2635 -120Q2643 -130 2643 -130Q2654 -111 2678 -96Q2701 -82 2732 -82Q2769 -82 2793 -105Q2817 -128 2817 -172Q2817 -215 2792 -238Q2766 -261 2724 -261L2653 -261L2653 -350L2730 -350Q2817 -350 2873 -303Q2929 -256 2929 -170Q2929 -124 2914 -90Q2898 -57 2872 -35Q2845 -13 2812 -2Q2779 8 2745 8ZM3083 -628Q3006 -628 2961 -661Q2916 -694 2916 -743Q2916 -767 2928 -781Q2941 -795 2961 -799Q2966 -800 2971 -800Q2976 -800 2980 -800Q2990 -765 3016 -744Q3041 -724 3083 -724Q3125 -724 3151 -744Q3177 -765 3186 -800Q3189 -800 3195 -800Q3201 -800 3205 -799Q3224 -795 3237 -781Q3250 -767 3250 -743Q3250 -694 3206 -661Q3161 -628 3083 -628Z"/>
+    <path id="ml-ilaneer" d="M458 -328Q458 -377 438 -412Q417 -446 382 -464Q346 -482 299 -482Q260 -482 230 -469Q200 -456 180 -435Q160 -414 149 -387L152 -384Q166 -396 188 -406Q210 -417 238 -417Q297 -417 335 -379Q373 -341 373 -282Q373 -217 328 -178Q282 -138 210 -138Q137 -138 90 -185Q44 -232 44 -324Q44 -396 76 -452Q107 -508 165 -540Q223 -571 302 -571Q370 -571 423 -546Q476 -521 506 -472Q537 -424 537 -355L489 -388Q489 -449 516 -490Q543 -530 586 -550Q630 -571 677 -571Q742 -571 792 -540Q843 -510 872 -452Q901 -394 901 -310Q901 -215 863 -146Q825 -76 754 -38Q682 0 583 0L208 0Q185 0 174 11Q162 22 162 39Q162 57 174 68Q185 79 208 79L824 79Q849 79 863 90Q877 102 877 128Q877 141 873 152Q869 163 864 170Q864 170 836 170Q808 170 761 170Q714 170 655 170Q596 170 534 170Q471 170 412 170Q352 170 304 170Q257 170 228 170Q200 170 199 170Q129 170 88 136Q46 103 46 40Q46 -21 88 -54Q129 -88 199 -88L563 -88Q668 -88 724 -148Q781 -207 781 -311Q781 -391 749 -432Q717 -473 668 -473Q626 -473 600 -445Q574 -417 574 -362L574 -173Q551 -155 515 -155Q480 -155 458 -173L458 -328ZM150 -283Q150 -255 166 -238Q183 -222 209 -222Q236 -222 252 -238Q269 -255 269 -283Q269 -309 252 -326Q236 -343 209 -343Q183 -343 166 -326Q150 -309 150 -283ZM1159 0Q1136 0 1124 11Q1113 22 1113 39Q1113 57 1124 68Q1136 79 1159 79L1548 79Q1573 79 1587 90Q1601 102 1601 128Q1601 141 1597 152Q1593 163 1588 170Q1588 170 1564 170Q1541 170 1502 170Q1463 170 1417 170Q1371 170 1324 170Q1278 170 1238 170Q1199 170 1175 170Q1151 170 1150 170Q1080 170 1038 136Q997 103 997 39Q997 -21 1038 -54Q1080 -88 1150 -88L1408 -88Q1452 -88 1474 -108Q1496 -127 1496 -161Q1496 -193 1476 -212Q1455 -231 1416 -231L1389 -231Q1383 -239 1379 -252Q1375 -264 1375 -279Q1375 -294 1379 -306Q1383 -318 1389 -325L1409 -325Q1444 -325 1463 -340Q1482 -355 1482 -387Q1482 -433 1440 -458Q1397 -483 1319 -483Q1263 -483 1221 -469Q1179 -455 1150 -434Q1122 -412 1107 -388L1110 -384Q1123 -396 1144 -405Q1165 -414 1192 -414Q1229 -414 1259 -398Q1289 -381 1306 -352Q1324 -323 1324 -283Q1324 -239 1303 -206Q1282 -174 1246 -156Q1209 -138 1161 -138Q1088 -138 1042 -184Q995 -230 995 -317Q995 -394 1036 -452Q1076 -509 1150 -542Q1223 -574 1323 -574Q1410 -574 1472 -550Q1534 -527 1568 -486Q1601 -445 1601 -391Q1601 -348 1576 -320Q1550 -292 1520 -283Q1563 -269 1588 -234Q1614 -200 1614 -155Q1614 -87 1567 -44Q1520 0 1429 0L1159 0ZM1101 -283Q1101 -255 1118 -238Q1134 -222 1160 -222Q1187 -222 1204 -238Q1220 -255 1220 -283Q1220 -309 1204 -326Q1187 -343 1160 -343Q1134 -343 1118 -326Q1101 -309 1101 -283ZM2065 -360Q2065 -411 2038 -442Q2010 -473 1963 -473Q1905 -473 1866 -423Q1828 -373 1828 -282Q1828 -205 1861 -147Q1894 -89 1952 -52Q1949 -29 1932 -12Q1916 6 1888 6Q1863 6 1842 -4Q1822 -15 1802 -34Q1761 -74 1734 -138Q1706 -203 1706 -282Q1706 -375 1738 -440Q1770 -504 1826 -538Q1883 -572 1955 -572Q2007 -572 2051 -551Q2095 -530 2123 -488Q2151 -447 2151 -386L2099 -386Q2099 -447 2126 -488Q2154 -530 2199 -551Q2244 -572 2294 -572Q2367 -572 2423 -538Q2479 -504 2511 -440Q2543 -375 2543 -282Q2543 -203 2516 -138Q2489 -74 2447 -34Q2428 -15 2407 -4Q2386 6 2361 6Q2334 6 2318 -12Q2301 -29 2298 -52Q2355 -89 2388 -147Q2422 -205 2422 -282Q2422 -373 2384 -423Q2346 -473 2286 -473Q2239 -473 2212 -442Q2184 -411 2184 -360L2184 -3Q2177 -1 2160 2Q2144 5 2129 5Q2097 5 2081 -8Q2065 -20 2065 -55L2065 -360ZM2732 5Q2699 5 2682 -8Q2666 -20 2666 -57L2666 -598L2677 -600Q2667 -583 2644 -570Q2620 -556 2584 -556Q2546 -556 2512 -572Q2477 -587 2455 -619Q2433 -651 2433 -699Q2433 -745 2456 -778Q2478 -811 2517 -828Q2556 -846 2603 -846Q2642 -846 2675 -835Q2708 -824 2732 -800Q2757 -775 2770 -738Q2784 -700 2784 -647L2784 -4Q2777 -1 2762 2Q2747 5 2732 5ZM2540 -701Q2540 -673 2558 -655Q2575 -637 2603 -637Q2632 -637 2649 -655Q2666 -673 2666 -701Q2666 -728 2649 -746Q2632 -763 2603 -763Q2575 -763 2558 -746Q2540 -728 2540 -701ZM3305 -518Q3322 -537 3334 -562Q3346 -587 3346 -616Q3346 -649 3328 -665Q3309 -681 3279 -681Q3265 -681 3251 -676Q3237 -672 3229 -667Q3221 -674 3216 -686Q3211 -698 3211 -711Q3211 -738 3236 -754Q3261 -771 3306 -771Q3371 -771 3411 -732Q3451 -694 3451 -630Q3451 -585 3434 -547Q3416 -509 3383 -472L3305 -518ZM3212 -574Q3257 -574 3294 -564Q3330 -553 3360 -537L3403 -511Q3455 -477 3484 -428Q3512 -378 3524 -328Q3535 -277 3535 -238Q3535 -152 3509 -97Q3483 -42 3438 -16Q3394 10 3338 10Q3283 10 3241 -12Q3199 -35 3176 -78Q3153 -122 3153 -184Q3153 -244 3169 -294Q3185 -345 3213 -389Q3241 -433 3276 -472L3367 -441Q3326 -391 3297 -326Q3268 -260 3268 -185Q3268 -135 3288 -110Q3307 -84 3339 -84Q3379 -84 3399 -125Q3419 -166 3419 -236Q3419 -296 3401 -348Q3383 -399 3353 -427L3311 -455Q3294 -462 3274 -469Q3253 -476 3220 -476Q3165 -476 3120 -450Q3075 -424 3049 -374Q3023 -324 3023 -250Q3023 -200 3034 -160Q3046 -121 3066 -92Q3085 -63 3106 -43Q3100 -22 3084 -8Q3067 6 3045 6Q3028 6 3013 -2Q2998 -9 2983 -23Q2946 -55 2924 -116Q2902 -177 2902 -250Q2902 -351 2941 -424Q2980 -496 3050 -535Q3121 -574 3212 -574Z"/>
+    <path id="palm" d="M440,860 C460,700 515,520 560,390 L602,402 C568,530 530,700 530,860 Z M580,390 C500,276 380,236 270,256 C388,290 490,334 580,402 Z M582,392 C560,290 598,206 660,164 C632,248 612,322 594,400 Z M586,392 C672,288 784,266 868,310 C764,318 672,350 592,402 Z M588,396 C704,380 806,442 846,548 C764,474 672,432 590,408 Z M578,398 C470,380 372,430 330,530 C410,462 500,424 576,410 Z"/>
+  </defs>
+</svg>
+
+<header class="wrap header">
+  <a href="#top" class="brand" aria-label="Thenga home">
+    <svg width="44" height="44" viewBox="100 100 824 824" aria-hidden="true"><rect x="100" y="100" width="824" height="824" rx="185" fill="#FFFFFF"/><use href="#icon"/></svg>
+    <span class="ml">Thenga</span>
+  </a>
+  <div class="head-actions">
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#menubar">Menu bar</a>
+      <a href="https://github.com/vxnu20/thenga">GitHub</a>
+      <a href="#get" class="pill">Download</a>
+    </nav>
+    <a href="#get" class="pill m-only">Download</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero-wrap">
+  <svg class="hills" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0,132 Q360,112 720,126 Q1080,110 1440,124 L1440,160 L0,160 Z" fill="#C4E2A8"/>
+    <g fill="#93C26E">
+      <use href="#palm" transform="translate(81.8,26.8) scale(0.12)"/>
+      <use href="#palm" transform="translate(286.4,52.6) scale(0.09)"/>
+      <use href="#palm" transform="translate(496.9,18.2) scale(0.13)"/>
+      <use href="#palm" transform="translate(836.6,35.4) scale(0.11)"/>
+      <use href="#palm" transform="translate(1087.0,18.2) scale(0.13)"/>
+      <use href="#palm" transform="translate(1276.3,52.6) scale(0.09)"/>
+    </g>
+    <rect x="0" y="150" width="1440" height="130" fill="#B4DACB"/>
+    <path d="M0,150 L1440,150" stroke="#D2EBE1" stroke-width="4"/>
+  </svg>
+
+  <section class="wrap hero">
+    <div class="hero-text">
+      <span class="tag">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3E7D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14"/><path d="M14 4l4 4-4 4"/><path d="M20 16H6"/><path d="M10 12l-4 4 4 4"/></svg>
+        English and Malayalam dictionary for macOS
+      </span>
+      <p class="ml wordmark" lang="ml"><svg class="mlg" viewBox="0 -1078 3148 1470" role="img" aria-label="തേങ്ങ"><use href="#ml-thenga-xb"/></svg></p>
+      <h1 class="ml">A Malayalam dictionary that lives in your menu bar.</h1>
+      <p class="lead">Search English as you type, or type Malayalam to find the English. Select a word in any app and press ⌃⌥D to see its meaning right where you are.</p>
+      <div class="ctas">
+        <a class="btn-dl" href="https://github.com/vxnu20/thenga/releases/latest">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span class="t"><b>Download for Mac</b></span>
+        </a>
+        <a class="btn-gh" href="https://github.com/vxnu20/thenga">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M13 4l-2 16"/></svg>
+          View on GitHub
+        </a>
+      </div>
+      <div class="stats">
+        <span class="stat"><b class="ml">59,040</b><span>words</span></span>
+        <span class="stat"><b class="ml">192,309</b><span>meanings</span></span>
+        <span class="stat"><b class="ml">Offline</b><span>no internet needed</span></span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <svg class="big-icon" viewBox="100 100 824 824" role="img" aria-label="Thenga app icon: a coconut palm on a small green hill">
+        <rect x="100" y="100" width="824" height="824" rx="185" fill="#F4FAEC"/><use href="#icon"/>
+      </svg>
+      <div class="mock">
+        <div class="mock-bar">
+          <span class="dot" style="background:#F26B5E"></span>
+          <span class="dot" style="background:#F5BF4F"></span>
+          <span class="dot" style="background:#5DC454"></span>
+          <span class="mock-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            coconut
+          </span>
+        </div>
+        <div class="mock-body">
+          <div class="mock-word">
+            <span class="ml">coconut</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B88B4E" stroke-width="2" stroke-linejoin="round" role="img" aria-label="Favourite"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>
+          </div>
+          <span class="pos">noun</span>
+          <div class="chips">
+            <button type="button" class="chip ml" lang="ml" data-copy="തേങ്ങ" aria-label="Copy തേങ്ങ"><svg class="mlg" viewBox="0 -1078 3070 1470" aria-hidden="true"><use href="#ml-thenga"/></svg></button>
+            <button type="button" class="chip ml" lang="ml" data-copy="നാളികേരം" aria-label="Copy നാളികേരം"><svg class="mlg" viewBox="0 -1078 5152 1470" aria-hidden="true"><use href="#ml-nalikeram"/></svg></button>
+          </div>
+          <span class="hint">Click a meaning to copy it</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,80 L0,46 Q240,4 520,34 Q820,66 1100,26 Q1300,0 1440,30 L1440,80 Z" fill="#FFFFFF"/></svg>
+</div>
+
+<section id="features" class="features">
+  <div class="wrap">
+    <h2 class="ml h2">Everything you need to look up a word, and nothing in the way.</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+        <h3 class="ml">Fast search</h3>
+        <p>Results appear as you type an English word. Type in Malayalam to find the English for it.</p>
+      </article>
+      <article class="card">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h6"/><path d="M13 13l7 3-3 1-1 3z"/></svg></span>
+        <h3 class="ml">Look up any selection</h3>
+        <p>Select a word in any app and press ⌃⌥D. The meaning pops up next to your pointer. You can change the shortcut in Settings.</p>
+      </article>
+      <article class="card">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+        <h3 class="ml">From the right-click menu</h3>
+        <p>Right-click selected text and choose Services, then Look Up in Thenga.</p>
+      </article>
+      <article class="card">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="4" rx="1"/><path d="M15 7v3"/><rect x="9" y="10" width="12" height="10" rx="2"/></svg></span>
+        <h3 class="ml">Menu bar app</h3>
+        <p>Close the window and Thenga moves to the menu bar, with no Dock icon. Click it for a quick-search popover.</p>
+      </article>
+      <article class="card">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M9 8h6M9 12h5"/></svg></span>
+        <h3 class="ml">Rich word details</h3>
+        <p>Meanings grouped by part of speech, click to copy, pronunciation, favourites, recent history, related phrases and idioms, and a word of the day.</p>
+      </article>
+      <article class="card">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-15 15z"/><path d="M5 19l8-8"/></svg></span>
+        <h3 class="ml">Native and light</h3>
+        <p>Liquid Glass on macOS 26 and later. Lookups run from a local database, so it works offline and sits at almost no CPU when idle.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="menubar" class="menubar">
+  <div class="wrap">
+    <div class="mb-text">
+      <h2 class="ml h2">Lives in your menu bar.</h2>
+      <p>Close the window and Thenga moves to the menu bar, and its Dock icon goes away. Click the palm for a quick search.</p>
+      <div class="keys-row">
+        <span class="keys"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>D</kbd></span>
+        <span>looks up the word you've selected, in any app.</span>
+      </div>
+    </div>
+    <div class="mb-art" aria-hidden="true">
+      <div class="mb-strip">
+        <span>Mon 9:41</span>
+        <svg class="wifi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0"/><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg>
+        <span class="mb-icon">
+          <svg width="20" height="20" viewBox="200 120 760 760">
+            <g fill="#000" stroke="#000" stroke-width="36" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M440,860 C460,700 515,520 560,390 L602,402 C568,530 530,700 530,860 Z"/>
+              <path d="M580,390 C500,276 380,236 270,256 C388,290 490,334 580,402 Z"/>
+              <path d="M582,392 C560,290 598,206 660,164 C632,248 612,322 594,400 Z"/>
+              <path d="M586,392 C672,288 784,266 868,310 C764,318 672,350 592,402 Z"/>
+              <path d="M588,396 C704,380 806,442 846,548 C764,474 672,432 590,408 Z"/>
+              <circle cx="582" cy="440" r="40"/>
+            </g>
+            <path d="M200,880 Q580,700 960,880 Z" fill="#000"/>
+          </svg>
+        </span>
+      </div>
+      <div class="mb-desk">
+        <div class="pop">
+          <span class="pop-search">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            tender coconut
+          </span>
+          <div class="pop-word"><span class="ml">tender coconut</span><span>noun</span></div>
+          <div class="chips">
+            <span class="chip ml" lang="ml" style="cursor:default"><svg class="mlg" viewBox="0 -1078 3250 1470" role="img" aria-label="കരിക്ക്"><use href="#ml-karikku"/></svg></span>
+            <span class="chip ml" lang="ml" style="cursor:default"><svg class="mlg" viewBox="0 -1078 3581 1470" role="img" aria-label="ഇളനീർ"><use href="#ml-ilaneer"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="get" class="get">
+  <span class="ml get-bg" lang="ml" aria-hidden="true"><svg class="mlg" viewBox="0 -1078 3148 1470" aria-hidden="true"><use href="#ml-thenga-xb"/></svg></span>
+  <div class="wrap">
+    <div class="get-main">
+      <svg width="120" height="120" viewBox="100 100 824 824" aria-hidden="true"><rect x="100" y="100" width="824" height="824" rx="185" fill="#DCEFC6"/><use href="#icon"/></svg>
+      <div class="get-text">
+        <h2 class="ml h2">Get Thenga for your Mac.</h2>
+        <p>Free and open source. Download Thenga.dmg from the Releases page on GitHub and drag Thenga into Applications.</p>
+        <div class="badges">
+          <span>macOS 15 Sequoia or later</span>
+          <span>Apple silicon</span>
+          <span>Works offline</span>
+        </div>
+      </div>
+    </div>
+    <a class="btn-light" href="https://github.com/vxnu20/thenga/releases/latest">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+      <span class="t"><b>Download for Mac</b></span>
+    </a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-row">
+      <span class="foot-brand"><span class="ml en">Thenga</span><span class="ml mlw" lang="ml"><svg class="mlg" viewBox="0 -1078 3070 1470" role="img" aria-label="തേങ്ങ"><use href="#ml-thenga"/></svg></span></span>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#menubar">Menu bar</a>
+        <a href="#get">Download</a>
+        <a href="https://github.com/vxnu20/thenga">GitHub</a>
+      </nav>
+    </div>
+    <p>Dictionary data from <a href="https://olam.in">Olam</a> (olam.in), under the Open Database License. App code under the MIT License.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  // Phone menu
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('nav');
+  var phone = window.matchMedia('(max-width: 760px)');
+  function sync() { if (!phone.matches) close(); }
+  function close() { nav.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  (phone.addEventListener ? phone.addEventListener('change', sync) : phone.addListener(sync));
+  sync();
+
+  // "Click a meaning to copy it" works on the demo card too
+  var toast = document.getElementById('toast'), timer;
+  document.querySelectorAll('.mock .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var text = chip.dataset.copy;
+      var done = function () {
+        toast.textContent = 'Copied “' + text + '”';
+        toast.classList.add('show');
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.classList.remove('show'); }, 1600);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+    });
+  });
+})();
+</script>
+</body>
+</html>
